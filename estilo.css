@@ -191,3 +191,31 @@ code {
   .caixa, table, .indice { background: #fff; }
   a { color: #000; }
 }
+
+/* ---------- carrossel de telas (página inicial) ---------- */
+.carrossel { margin: 10px 0 34px; }
+.car-abas { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.car-abas button { background: var(--cartao, #121a26); color: var(--texto, #e6edf5); border: 1px solid var(--borda);
+  border-radius: 999px; padding: 8px 18px; font: inherit; font-weight: 600; cursor: pointer; }
+.car-abas button.ativo { background: var(--azul); border-color: var(--ciano); box-shadow: 0 0 12px rgba(0,220,255,.45); }
+.car-palco { position: relative; }
+.car-trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  border-radius: var(--raio); border: 1px solid var(--borda); background: radial-gradient(circle at 50% 40%, #0d2440, #05080d 75%); }
+.car-trilho::-webkit-scrollbar { display: none; }
+.car-slide { flex: 0 0 100%; scroll-snap-align: center; margin: 0; padding: 20px 16px 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; height: 520px; box-sizing: border-box; }
+.car-slide img { max-height: 450px; max-width: 100%; width: auto; height: auto; border-radius: 12px;
+  box-shadow: 0 0 28px rgba(30,144,255,.35); border: 0; margin: 0; }
+.car-slide figcaption { color: var(--suave); font-size: 14px; margin-top: 10px; }
+.car-seta { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 42px; height: 42px;
+  border-radius: 50%; border: 1px solid var(--borda); background: rgba(5,8,13,.75); color: var(--ciano);
+  font-size: 30px; line-height: 36px; cursor: pointer; }
+.car-seta.ant { left: 8px; } .car-seta.prox { right: 8px; }
+.car-pontos { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.car-pontos button { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: #33465e; cursor: pointer; }
+.car-pontos button.ativo { background: var(--ciano); box-shadow: 0 0 8px var(--ciano); }
+@media (max-width: 640px) {
+  .car-slide { height: 440px; } .car-slide img { max-height: 380px; }
+  .car-seta { display: none; }
+  .car-abas { gap: 6px; } .car-abas button { padding: 7px 12px; font-size: 14px; }
+}

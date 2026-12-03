@@ -26,6 +26,50 @@
       multimídia (Bluetooth e Wi-Fi) e software para PC.</p>
   </section>
 
+  <section class="carrossel" id="telas" aria-label="Telas do sistema">
+    <div class="car-abas" role="tablist">
+      <button role="tab" data-i="0">Controle</button>
+      <button role="tab" data-i="1">Celular</button>
+      <button role="tab" data-i="2">Multimídia</button>
+      <button role="tab" data-i="3">PC</button>
+    </div>
+    <div class="car-palco">
+      <button class="car-seta ant" aria-label="Anterior">&#8249;</button>
+      <div class="car-trilho">
+        <figure class="car-slide"><img src="./img/telas/controle.jpg" alt="Tela principal do controle touch" loading="lazy">
+          <figcaption>Controle touch sem fio</figcaption></figure>
+        <figure class="car-slide"><img src="./img/telas/celular.jpg" alt="Tela principal do app no celular" loading="lazy">
+          <figcaption>App no celular (Android e iPhone)</figcaption></figure>
+        <figure class="car-slide"><img src="./img/telas/multimidia.jpg" alt="Tela principal do app na multimídia" loading="lazy">
+          <figcaption>App na multimídia do carro</figcaption></figure>
+        <figure class="car-slide"><img src="./img/telas/pc.jpg" alt="Painel do ArTouch Studio no PC" loading="lazy">
+          <figcaption>ArTouch Studio no PC</figcaption></figure>
+      </div>
+      <button class="car-seta prox" aria-label="Próxima">&#8250;</button>
+    </div>
+    <div class="car-pontos"></div>
+  </section>
+  <script>
+  (function(){
+    var c=document.getElementById('telas'), t=c.querySelector('.car-trilho'),
+        sl=c.querySelectorAll('.car-slide'), ab=c.querySelectorAll('.car-abas button'),
+        pt=c.querySelector('.car-pontos'), atual=0, timer;
+    sl.forEach(function(_,i){var b=document.createElement('button');b.setAttribute('aria-label','Tela '+(i+1));
+      b.onclick=function(){ir(i,1)};pt.appendChild(b)});
+    var pn=pt.querySelectorAll('button');
+    function marcar(i){atual=i;ab.forEach(function(b,k){b.classList.toggle('ativo',k==i)});
+      pn.forEach(function(b,k){b.classList.toggle('ativo',k==i)})}
+    function ir(i,parar){i=(i+sl.length)%sl.length;t.scrollTo({left:sl[i].offsetLeft-t.offsetLeft,behavior:'smooth'});
+      marcar(i);if(parar)clearInterval(timer)}
+    ab.forEach(function(b,i){b.onclick=function(){ir(i,1)}});
+    c.querySelector('.ant').onclick=function(){ir(atual-1,1)};
+    c.querySelector('.prox').onclick=function(){ir(atual+1,1)};
+    t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/t.clientWidth);if(i!=atual)marcar(i)});
+    t.addEventListener('touchstart',function(){clearInterval(timer)},{passive:true});
+    marcar(0); timer=setInterval(function(){ir(atual+1)},5000);
+  })();
+  </script>
+
   <div class="grade">
     <a class="cartao" href="./manual/">
       <div class="ico">📘</div>
