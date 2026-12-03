@@ -219,3 +219,10 @@ code {
   .car-seta { display: none; }
   .car-abas { gap: 6px; } .car-abas button { padding: 7px 12px; font-size: 14px; }
 }
+
+/* ---------- botão de download ---------- */
+.baixar { display: inline-block; padding: 10px 20px; border-radius: 10px; font-weight: 700;
+  background: var(--azul); color: #fff !important; text-decoration: none !important;
+  border: 1px solid var(--ciano); box-shadow: 0 0 14px rgba(0,220,255,.35); }
+.baixar:hover { background: #2aa0ff; }
+.mini { color: var(--suave); font-size: 13px; margin-top: 8px; }
