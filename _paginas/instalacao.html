@@ -1,0 +1,115 @@
+<main class="conteudo pagina">
+
+  <h1>Manual de instalação</h1>
+  <p class="sub">Ligação da central, válvulas, relé do compressor e sensores de pressão</p>
+
+  <div class="caixa perigo">
+    <strong>Segurança</strong>
+    <p>Desligue o negativo da bateria antes de começar. A instalação deve ser feita por
+      profissional com experiência em elétrica automotiva e suspensão a ar.</p>
+  </div>
+
+  <nav class="indice">
+    <strong>Nesta página</strong>
+    <ol>
+      <li><a href="#negativo">Acionamento negativo (-)</a></li>
+      <li><a href="#fios">Ligação dos fios da central</a></li>
+      <li><a href="#compressor">Relé do compressor</a></li>
+      <li><a href="#sensores">Sensores de pressão</a></li>
+      <li><a href="#final">Depois de instalar</a></li>
+      <li><a href="#rapido">Manual rápido (imagem)</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===================================================== -->
+  <h2 id="negativo"><span class="num">1</span>Acionamento negativo (-)</h2>
+  <p>A central trabalha com <strong>acionamento NEGATIVO (-)</strong>:</p>
+  <ul>
+    <li>A central <strong>não</strong> envia positivo (+). Ela envia apenas negativo (-).</li>
+    <li>Um lado de cada válvula vai direto no <strong>positivo (+12 V)</strong>.</li>
+    <li>O outro lado da válvula vai no fio correspondente da central.</li>
+    <li>O fio <strong>ROXO</strong> não liga o compressor direto: ele vai na bobina do relé
+      (pino 85 ou 86).</li>
+    <li>Instale um <strong>fusível de 5 A a 10 A</strong> no fio positivo da central, perto da bateria.</li>
+    <li>O fio <strong>PRETO</strong> (terra) vai num ponto de chassi limpo, sem tinta e bem fixado.</li>
+  </ul>
+
+  <!-- ===================================================== -->
+  <h2 id="fios"><span class="num">2</span>Ligação dos fios da central</h2>
+  <p>Conector de 12 vias da central:</p>
+  <div class="tabela"><table>
+    <tr><th>Pino</th><th>Função</th><th>Cor do fio</th></tr>
+    <tr><td>11</td><td>Positivo (+12 V) - com fusível</td><td><span class="cor" style="background:#d22"></span>Vermelho</td></tr>
+    <tr><td>12</td><td>Negativo (terra / chassi)</td><td><span class="cor" style="background:#111"></span>Preto</td></tr>
+    <tr><td>5</td><td>Relé do compressor (-)</td><td><span class="cor" style="background:#8a2be2"></span>Roxo</td></tr>
+    <tr><td>6</td><td>Limpeza do cilindro / dreno (-)</td><td><span class="cor" style="background:#fff"></span>Branco</td></tr>
+    <tr><td>7</td><td>Dianteira esquerda (DE) - sobe (-)</td><td><span class="cor" style="background:linear-gradient(90deg,#2a2 50%,#fff 50%)"></span>Verde com branco</td></tr>
+    <tr><td>1</td><td>Dianteira esquerda (DE) - desce (-)</td><td><span class="cor" style="background:#2a2"></span>Verde</td></tr>
+    <tr><td>8</td><td>Dianteira direita (DD) - sobe (-)</td><td><span class="cor" style="background:linear-gradient(90deg,#26f 50%,#fff 50%)"></span>Azul com branco</td></tr>
+    <tr><td>2</td><td>Dianteira direita (DD) - desce (-)</td><td><span class="cor" style="background:#26f"></span>Azul</td></tr>
+    <tr><td>9</td><td>Traseira esquerda (TE) - sobe (-)</td><td><span class="cor" style="background:linear-gradient(90deg,#fc0 50%,#fff 50%)"></span>Amarelo com branco</td></tr>
+    <tr><td>3</td><td>Traseira esquerda (TE) - desce (-)</td><td><span class="cor" style="background:#fc0"></span>Amarelo</td></tr>
+    <tr><td>10</td><td>Traseira direita (TD) - sobe (-)</td><td><span class="cor" style="background:linear-gradient(90deg,#999 50%,#fff 50%)"></span>Cinza com branco</td></tr>
+    <tr><td>4</td><td>Traseira direita (TD) - desce (-)</td><td><span class="cor" style="background:#999"></span>Cinza</td></tr>
+  </table></div>
+
+  <!-- ===================================================== -->
+  <h2 id="compressor"><span class="num">3</span>Relé do compressor</h2>
+  <p>Use um relé automotivo de 4 ou 5 pinos, adequado à corrente do seu compressor.</p>
+  <div class="tabela"><table>
+    <tr><th>Pino do relé</th><th>Ligar em</th></tr>
+    <tr><td>85 ou 86</td><td>Fio <strong>ROXO</strong> da central</td></tr>
+    <tr><td>86 ou 85 (o outro)</td><td>Positivo +12 V</td></tr>
+    <tr><td>30</td><td>Positivo +12 V da bateria, com o fusível indicado pelo fabricante do compressor</td></tr>
+    <tr><td>87</td><td>Positivo do compressor (o negativo do compressor vai no chassi)</td></tr>
+  </table></div>
+
+  <!-- ===================================================== -->
+  <h2 id="sensores"><span class="num">4</span>Sensores de pressão</h2>
+  <p>Os 5 sensores (uma bolsa por roda + cilindro) ligam no <strong>conector Mike de 7 vias</strong>
+    da central:</p>
+  <div class="tabela"><table>
+    <tr><th>Pino</th><th>Ligação</th></tr>
+    <tr><td>1</td><td>Negativo (GND) de todos os sensores</td></tr>
+    <tr><td>2</td><td>Sinal do sensor TD (traseira direita)</td></tr>
+    <tr><td>3</td><td>Sinal do sensor DD (dianteira direita)</td></tr>
+    <tr><td>4</td><td>Sinal do sensor TE (traseira esquerda)</td></tr>
+    <tr><td>5</td><td>Sinal do sensor DE (dianteira esquerda)</td></tr>
+    <tr><td>6</td><td>Positivo +5 V de todos os sensores</td></tr>
+    <tr><td>7</td><td>Sinal do sensor do cilindro (CIL)</td></tr>
+  </table></div>
+  <p>Ligação de cada sensor (3 fios):</p>
+  <div class="tabela"><table>
+    <tr><th>Pino do sensor</th><th>Função</th></tr>
+    <tr><td>1</td><td>GND (negativo)</td></tr>
+    <tr><td>2</td><td>+5 V</td></tr>
+    <tr><td>3</td><td>Sinal</td></tr>
+  </table></div>
+  <div class="caixa atencao">
+    <strong>Atenção</strong>
+    <p>Os sensores usam <strong>5 V</strong> fornecidos pela própria central. Nunca ligue os
+      sensores no +12 V.</p>
+  </div>
+
+  <!-- ===================================================== -->
+  <h2 id="final"><span class="num">5</span>Depois de instalar</h2>
+  <ol class="passos">
+    <li>Religue a bateria e confira se não há vazamentos de ar.</li>
+    <li>Conecte o ArTouch Studio (veja o <a href="{P}manual/#pc">manual do usuário</a>) e faça a
+      <strong>calibração</strong> dos sensores e o <strong>teste</strong> de cada válvula.</li>
+    <li>Ajuste a pressão mínima e máxima do cilindro.</li>
+    <li>Cadastre o controle e o app do cliente (<a href="{P}manual/#controle">regra dos 5 segundos</a>).</li>
+    <li>Cole a etiqueta de senhas dentro da central e entregue ao cliente uma foto dela.</li>
+  </ol>
+
+  <!-- ===================================================== -->
+  <h2 id="rapido"><span class="num">6</span>Manual rápido</h2>
+  <figure class="figura">
+    <a href="{P}img/manual-rapido-instalacao.jpg" target="_blank">
+      <img src="{P}img/manual-rapido-instalacao.jpg" alt="Manual rápido de instalação" width="640" height="960" loading="lazy">
+    </a>
+    <figcaption>Toque na imagem para ampliar ou salvar.</figcaption>
+  </figure>
+
+  <a class="voltar-topo" href="#">↑ Voltar ao início</a>
+</main>
