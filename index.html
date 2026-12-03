@@ -53,20 +53,24 @@
   (function(){
     var c=document.getElementById('telas'), t=c.querySelector('.car-trilho'),
         sl=c.querySelectorAll('.car-slide'), ab=c.querySelectorAll('.car-abas button'),
-        pt=c.querySelector('.car-pontos'), atual=0, timer;
+        pt=c.querySelector('.car-pontos'), atual=0, timer, volta, TEMPO=4000, auto=0;
     sl.forEach(function(_,i){var b=document.createElement('button');b.setAttribute('aria-label','Tela '+(i+1));
       b.onclick=function(){ir(i,1)};pt.appendChild(b)});
     var pn=pt.querySelectorAll('button');
     function marcar(i){atual=i;ab.forEach(function(b,k){b.classList.toggle('ativo',k==i)});
       pn.forEach(function(b,k){b.classList.toggle('ativo',k==i)})}
-    function ir(i,parar){i=(i+sl.length)%sl.length;t.scrollTo({left:sl[i].offsetLeft-t.offsetLeft,behavior:'smooth'});
-      marcar(i);if(parar)clearInterval(timer)}
+    function ir(i,parar){i=(i+sl.length)%sl.length;auto=Date.now();t.scrollTo({left:sl[i].offsetLeft-t.offsetLeft,behavior:'smooth'});
+      marcar(i);if(parar)pausar()}
+    function rodar(){clearInterval(timer);timer=setInterval(function(){ir(atual+1)},TEMPO)}
+    function pausar(){clearInterval(timer);clearTimeout(volta);volta=setTimeout(rodar,8000)}
     ab.forEach(function(b,i){b.onclick=function(){ir(i,1)}});
     c.querySelector('.ant').onclick=function(){ir(atual-1,1)};
     c.querySelector('.prox').onclick=function(){ir(atual+1,1)};
-    t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/t.clientWidth);if(i!=atual)marcar(i)});
-    t.addEventListener('touchstart',function(){clearInterval(timer)},{passive:true});
-    marcar(0); timer=setInterval(function(){ir(atual+1)},5000);
+    t.addEventListener('scroll',function(){if(Date.now()-auto<900)return;var i=Math.round(t.scrollLeft/t.clientWidth);if(i!=atual)marcar(i)});
+    t.addEventListener('touchstart',pausar,{passive:true});
+    c.addEventListener('mouseenter',function(){clearInterval(timer);clearTimeout(volta)});
+    c.addEventListener('mouseleave',function(){clearTimeout(volta);volta=setTimeout(rodar,3000)});
+    marcar(0); rodar();
   })();
   </script>
 
