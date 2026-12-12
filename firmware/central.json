@@ -1,8 +1,8 @@
 {
-  "versao": "V4.4",
-  "arquivo": "ArTouch_Central_V4.4.atcfw",
+  "versao": "V4.5",
+  "arquivo": "ArTouch_Central_V4.5.atcfw",
   "tamanho": 1692581,
-  "sha256": "25eb59c1ad8007045d5fd286045896e619681ec75883073e91124897661c54df",
+  "sha256": "b47380b541a38ee403e27e677db1053c393e5228d7503a29eaccc6802e3bf66c",
   "data": "2026-12-12",
-  "notas": "Modo AUTO não desfaz mais os seus comandos (baixar tudo, posições e rodas): ele adota a nova altura e só corrige quando a pressão muda sozinha."
+  "notas": "Versão de teste da atualização (mesmo funcionamento da V4.4)."
 }
